@@ -1,0 +1,76 @@
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// --- MAIN FUNCTION WITH SURVEY RETAKE LOOP ---
+int main() {
+    string retake_choice = "yes"; // Initialize to "yes" to run the loop at least once
+
+    // The while loop controls the retake functionality
+    while (retake_choice == "yes") { // START of the main WHILE loop
+        cout << "\nWelcome to this assessment survey!" << endl;
+        cout << "--------------------------------------------------------\n" << endl;
+
+        string name,street, city;
+        int number;
+        int age;
+        
+        // --- Collect Data ---
+        cout << "Enter your name: ";
+        cin >> name;
+        cout << "Hi " << name << " Thank you for taking this survey\n";
+        cout << "---------------------------------------------------------\n" << endl;
+        
+        // Updated function with a do-while loop for validation (House Number)
+        do {
+            cout << "house number (1-200):" << endl;
+            cin >> number;
+
+            if (number >= 1 && number <= 200) {
+                cout << "Valid house number." << endl;
+            } else {
+                cout << "Invalid, please enter a valid house number between 1 and 200." << endl;
+            }
+        } while (!(number >= 1 && number <= 200)); // END of House Number DO-WHILE loop
+
+        // --- Address and Age Collection (Now correctly inside the WHILE loop) ---
+        cout << "Enter your address." << endl;
+        
+        cout << "Street (Faustino st..): "<<endl;
+        cin >> street;
+        cout << "Enter City: "<<endl;
+        cin >> city;
+        
+        // Note: Included 'number' in the address output for completeness
+        cout << "Your address is: " << number << " " << street << ", " << city << endl; 
+
+        cout << "Enter your age: ";
+        cin >> age;
+
+        // --- Age Logic ---
+        if (age <= 100 && age >= 60) {
+            cout << "Your age is " << age << ". You are in your Senior years!" << endl;
+        } else if (age <= 59 && age >= 46) {
+            cout << "Your age is " << age << ". You are in the Middle age!" << endl;
+        } else if (age <= 45 && age >= 26) {
+            cout << "Your age is " << age << ". You are an adult!" << endl;
+        } else if (age <= 25 && age >= 18) {
+            cout << "Your age is " << age << ". You are a young adult!" << endl;
+        } else if (age <= 17 && age >= 13) {
+            cout << "Your age is " << age << ". You are a teenager!" << endl;
+        } else if (age <= 12 && age >= 1) 
+            cout << "Your age is " << age << ". You are a kid!" << endl;
+        } else {
+            cout << "Please enter a valid age (1-100)." << endl;
+        }
+        cout << "--------------------------------------------------------\n" << endl;
+
+        // --- Retake Prompt ---
+        cout << "Would you like to retake the survey? (Type 'yes' or 'no'): ";
+        cin >> retake_choice;
+    } // END of the main WHILE loop
+
+    cout << "Thank you for completing the survey!" << endl;
+    return 0;
+}
